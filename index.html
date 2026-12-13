@@ -1,180 +1,458 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101522">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="TikTok Radar">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="icon.svg">
-  <title>TikTok Radar</title>
-  <style>
-    :root{color-scheme:dark;--bg:#0b0f18;--panel:#141b29;--panel2:#1b2638;--line:#29364b;--muted:#91a0b7;--text:#f4f7fc;--blue:#3985ff;--cyan:#4dd7e8;--green:#35c98a;--red:#ff667d}
-    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1d2b45 0%,var(--bg) 58%);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);min-height:100vh}
-    button,input{font:inherit} button{cursor:pointer;border:0} .app{max-width:760px;margin:auto;padding:18px 16px 100px}
-    header{display:flex;align-items:center;justify-content:space-between;margin:8px 0 22px}
-    .brand{display:flex;gap:11px;align-items:center}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#3985ff,#6d55e8);display:grid;place-items:center;font-size:21px;font-weight:900;box-shadow:0 8px 25px #285bb455}
-    h1{font-size:19px;margin:0;letter-spacing:.7px} .sub{font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:1.2px}
-    .status{font-size:11px;color:#75e4b7;background:#17382f;border:1px solid #245b49;padding:7px 10px;border-radius:99px}
-    .hero{background:linear-gradient(135deg,#182b49,#172034 65%,#211d3c);border:1px solid #31486b;border-radius:22px;padding:18px;margin-bottom:16px;box-shadow:0 16px 40px #0003}
-    .hero-top{display:flex;justify-content:space-between;align-items:flex-start}.eyebrow{font-size:11px;color:#a8c9ff;letter-spacing:1.4px;font-weight:700}
-    .big{font-size:31px;font-weight:800;margin:8px 0 2px}.hint{font-size:12px;color:#b1bfd4;line-height:1.5}
-    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}.stat{background:#ffffff0b;border:1px solid #ffffff13;border-radius:14px;padding:11px}.stat strong{font-size:19px;display:block}.stat span{font-size:10px;color:#aab8ce}
-    .tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 13px}.tab{white-space:nowrap;background:transparent;color:var(--muted);padding:10px 13px;border-radius:12px}.tab.active{background:#203454;color:white;border:1px solid #345580}
-    .section-head{display:flex;justify-content:space-between;align-items:center;margin:15px 2px 11px}.section-head h2{font-size:16px;margin:0}.count{font-size:11px;color:var(--muted)}
-    .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:12px}
-    .empty{text-align:center;padding:27px 14px;color:var(--muted);line-height:1.6}.empty b{display:block;color:#e7edf7;margin-bottom:5px}
-    .btn{border-radius:13px;padding:12px 14px;font-weight:700;background:var(--blue);color:white}.btn.secondary{background:#26364f;border:1px solid #3a4d6c}.btn.ghost{background:transparent;border:1px solid var(--line);color:#c7d2e3}.btn.small{padding:9px 11px;font-size:12px}.btn.full{width:100%}
-    .input{width:100%;background:#0d1420;border:1px solid #34445c;color:white;border-radius:12px;padding:13px;outline:none}.input:focus{border-color:var(--blue)}
-    label{display:block;color:#b6c3d6;font-size:12px;margin:12px 0 7px}.row{display:flex;gap:9px}.row>*{min-width:0;flex:1}
-    .blogger,.video{display:flex;gap:12px;align-items:center}.avatar{width:43px;height:43px;flex:none;border-radius:50%;background:linear-gradient(145deg,#3b6ea9,#7153a5);display:grid;place-items:center;font-weight:800}
-    .meta{flex:1;min-width:0}.meta b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.meta small{color:var(--muted);font-size:11px}
-    .pill{font-size:10px;border-radius:99px;padding:6px 8px;background:#23344c;color:#bcd3f5}
-    .template{padding:12px;background:#0e1623;border:1px solid #2a3a51;border-radius:13px;margin:9px 0;line-height:1.45}
-    .template .actions{display:flex;justify-content:flex-end;margin-top:8px}
-    .notice{font-size:11px;color:#a8b7cc;line-height:1.5;background:#101a29;border:1px solid #2b3c55;border-radius:12px;padding:11px}
-    .hidden{display:none!important}.video-card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:13px;margin-bottom:10px}
-    .video-card p{color:#c2ccda;font-size:13px;line-height:1.5;margin:12px 0}
-    .bottom{position:fixed;bottom:0;left:0;right:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#0b0f18eF;border-top:1px solid #263349;backdrop-filter:blur(16px);display:flex;justify-content:center}
-    .bottom-inner{max-width:728px;width:100%;display:flex;gap:9px}.bottom button{flex:1}
-    .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#eaf1ff;color:#111a2a;padding:11px 15px;border-radius:12px;font-size:12px;font-weight:700;box-shadow:0 8px 25px #0006;z-index:5;max-width:90%;text-align:center}
-    @media(min-width:650px){.app{padding-top:25px}.hero{padding:23px}.big{font-size:37px}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>TIKTOK RADAR</title>
+
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#080e19;
+  --panel:#111c2d;
+  --panel2:#17243a;
+  --line:#263650;
+  --text:#eef4ff;
+  --muted:#91a2bc;
+  --blue:#4d8dff;
+  --green:#42d6a0;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:linear-gradient(180deg,#0b1424,#080e19 45%);
+  color:var(--text);
+  font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  min-height:100vh;
+  padding:env(safe-area-inset-top) 12px calc(18px + env(safe-area-inset-bottom));
+}
+main {max-width:760px;margin:auto}
+.top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:13px 2px 10px;
+}
+.brand {font-weight:850;letter-spacing:1.5px;font-size:19px}
+.sub {color:var(--muted);font-size:12px;margin-top:3px}
+.live {
+  font-size:11px;color:var(--green);
+  border:1px solid #245e50;
+  border-radius:20px;padding:6px 9px;
+}
+nav {
+  display:flex;gap:7px;overflow-x:auto;
+  padding:5px 0 11px;
+}
+nav button {white-space:nowrap;flex:1}
+button {
+  border:1px solid var(--line);
+  background:#17243a;color:var(--text);
+  padding:10px 12px;border-radius:11px;
+  font-weight:650;font-size:13px;
+}
+button.primary {background:var(--blue);border-color:var(--blue);color:white}
+button.ghost {background:transparent}
+button.danger {color:#ff9aa1}
+.panel {
+  background:rgba(17,28,45,.96);
+  border:1px solid var(--line);
+  border-radius:16px;padding:14px;margin:0 0 11px;
+}
+h2 {font-size:16px;margin:0 0 10px}
+h3 {font-size:14px;margin:0 0 8px}
+.muted {color:var(--muted);font-size:12px;line-height:1.45}
+.statgrid {display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat {background:var(--panel2);border-radius:12px;padding:11px}
+.num {font-size:21px;font-weight:800}
+.stat small {color:var(--muted);font-size:11px}
+input,textarea {
+  width:100%;border:1px solid var(--line);
+  background:#0b1525;color:var(--text);
+  padding:12px;border-radius:11px;font-size:14px;
+}
+textarea {min-height:78px;resize:vertical}
+.row {display:flex;gap:8px}
+.row>* {min-width:0;flex:1}
+.stack {display:grid;gap:8px}
+.profile {
+  display:flex;align-items:center;gap:9px;
+  padding:10px 0;border-bottom:1px solid var(--line);
+}
+.profile:last-child {border:0}
+.avatar {
+  width:35px;height:35px;border-radius:50%;
+  background:#263b5b;display:grid;place-items:center;
+  font-weight:800;
+}
+.pname {font-weight:700;overflow-wrap:anywhere}
+.url {font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.right {margin-left:auto}
+.hidden {display:none!important}
+.notice {
+  padding:10px;border:1px solid #395170;
+  background:#10213a;border-radius:11px;
+  color:#b9c9e2;font-size:12px;line-height:1.45;
+}
+.item {padding:10px 0;border-bottom:1px solid var(--line)}
+.item:last-child {border:0}
+.itemtop {display:flex;justify-content:space-between;gap:8px}
+.empty {text-align:center;padding:24px 8px;color:var(--muted);font-size:13px}
+footer {text-align:center;color:#71829c;font-size:10px;padding:8px 0}
+@media(min-width:600px) {
+  body {padding-left:20px;padding-right:20px}
+  .panel {padding:17px}
+}
+</style>
 </head>
+
 <body>
-<div class="app">
-  <header>
-    <div class="brand"><div class="logo">R</div><div><h1>TIKTOK RADAR</h1><div class="sub">CREATOR MONITORING PANEL</div></div></div>
-    <div class="status">● ИНТЕРФЕЙС ЗАПУЩЕН</div>
-  </header>
+<main>
 
-  <section class="hero">
-    <div class="hero-top"><div><div class="eyebrow">МОЯ ПАНЕЛЬ</div><div class="big" id="heroCount">0 / 120</div><div class="hint">Добавлено блогеров<br>Мониторинг пока в демонстрационном режиме</div></div><div style="font-size:34px">◉</div></div>
-    <div class="stats">
-      <div class="stat"><strong id="statCreators">0</strong><span>Блогеров</span></div>
-      <div class="stat"><strong id="statVideos">0</strong><span>Событий</span></div>
-      <div class="stat"><strong id="statToday">0</strong><span>Сегодня</span></div>
+<header class="top">
+  <div>
+    <div class="brand">◉ TIKTOK RADAR</div>
+    <div class="sub">Твои публичные профили под наблюдением</div>
+  </div>
+  <div class="live">● ЛОКАЛЬНЫЙ РЕЖИМ</div>
+</header>
+
+<nav>
+  <button class="primary" data-tab="home">Главная</button>
+  <button data-tab="bloggers">Блогеры</button>
+  <button data-tab="templates">Шаблоны</button>
+  <button data-tab="history">История</button>
+  <button data-tab="settings">Настройки</button>
+</nav>
+
+<section id="home" class="tab">
+  <div class="panel">
+    <h2>Обзор</h2>
+    <div class="statgrid">
+      <div class="stat"><div class="num" id="countBloggers">0</div><small>Блогеров</small></div>
+      <div class="stat"><div class="num" id="countEvents">0</div><small>Событий</small></div>
+      <div class="stat"><div class="num" id="notifState">—</div><small>Уведомления</small></div>
     </div>
-  </section>
+  </div>
 
-  <nav class="tabs">
-    <button class="tab active" data-tab="feed">Лента</button>
-    <button class="tab" data-tab="bloggers">Блогеры</button>
-    <button class="tab" data-tab="templates">Шаблоны</button>
-    <button class="tab" data-tab="history">История</button>
-    <button class="tab" data-tab="settings">Настройки</button>
-  </nav>
+  <div class="panel">
+    <h2>Последние события</h2>
+    <div id="recent" class="empty">Пока событий нет.</div>
+  </div>
 
-  <main>
-    <section id="page-feed">
-      <div class="section-head"><h2>Последние публикации</h2><span class="count" id="feedCount">0 событий</span></div>
-      <div id="feedList"></div>
-      <div class="notice">Демонстрационный режим: карточки ниже создаются тестовой кнопкой. Реальное обнаружение публикаций ещё не подключено — публичный TikTok API не даёт универсальный доступ к видео любых 120 аккаунтов.</div>
-    </section>
+  <div class="notice">
+    Сейчас приложение хранит список профилей и показывает тестовые уведомления.
+    Реальное автоматическое обнаружение новых видео ещё не подключено.
+    Для него понадобится отдельный сервер и совместимый источник данных.
+  </div>
+</section>
 
-    <section id="page-bloggers" class="hidden">
-      <div class="section-head"><h2>Мои блогеры</h2><span class="count"><span id="bloggerCount">0</span> / 120</span></div>
-      <div class="panel">
-        <label for="profileUrl">Ссылка на профиль TikTok</label>
-        <input class="input" id="profileUrl" placeholder="https://www.tiktok.com/@username">
-        <div style="height:10px"></div><button class="btn full" id="addBlogger">＋ Добавить блогера</button>
-        <div class="hint" style="margin-top:9px">Добавление сохраняет ссылку на устройстве. Оно ещё не включает реальный мониторинг.</div>
-      </div>
-      <div id="bloggerList"></div>
-    </section>
+<section id="bloggers" class="tab hidden">
+  <div class="panel">
+    <h2>Добавить блогера</h2>
+    <div class="stack">
+      <input id="profileUrl" placeholder="Ссылка на TikTok-профиль">
+      <button class="primary" id="addProfile">＋ Добавить профиль</button>
+    </div>
+    <p class="muted">Добавляй ссылки на публичные профили. Не вводи пароли от TikTok.</p>
+  </div>
 
-    <section id="page-templates" class="hidden">
-      <div class="section-head"><h2>Твои комментарии</h2><span class="count">3 шаблона</span></div>
-      <div class="notice">Тексты сохранены без изменений. Можно скопировать любой шаблон, когда откроешь видео.</div>
-      <div id="templateList"></div>
-    </section>
+  <div class="panel">
+    <h2>Мои блогеры</h2>
+    <div id="profiles" class="empty">Пока никого нет.</div>
+  </div>
+</section>
 
-    <section id="page-history" class="hidden">
-      <div class="section-head"><h2>История событий</h2><span class="count" id="historyCount">0 записей</span></div>
-      <div id="historyList"></div>
-    </section>
+<section id="templates" class="tab hidden">
+  <div class="panel">
+    <h2>Шаблоны комментариев</h2>
+    <p class="muted">Скопируй вариант и самостоятельно реши, публиковать ли его.</p>
+    <div id="templateList" class="stack"></div>
+  </div>
+</section>
 
-    <section id="page-settings" class="hidden">
-      <div class="section-head"><h2>Настройки</h2></div>
-      <div class="panel">
-        <b>Уведомления</b>
-        <p class="hint">Push можно включить после размещения сайта на HTTPS и добавления его на экран «Домой» через Safari. Для доставки нужен сервер отправки push.</p>
-        <button class="btn full" id="notifyBtn">Проверить поддержку уведомлений</button>
-        <div id="notifyState" class="hint" style="margin-top:9px"></div>
-      </div>
-      <div class="panel">
-        <b>Тестовая публикация</b>
-        <p class="hint">Создаёт демонстрационную карточку, чтобы проверить интерфейс, историю и копирование комментариев.</p>
-        <button class="btn secondary full" id="testEvent">＋ Создать тестовое событие</button>
-      </div>
-      <div class="panel">
-        <b>Данные приложения</b>
-        <p class="hint">Блогеры и история хранятся локально в браузере этого устройства.</p>
-        <button class="btn ghost full" id="exportData">Экспортировать данные</button>
-        <div style="height:8px"></div><button class="btn ghost full" id="clearData">Очистить локальные данные</button>
-      </div>
-      <div class="notice">Не вводи пароль TikTok в это приложение. В текущей версии авторизация TikTok не реализована и не требуется.</div>
-    </section>
-  </main>
-</div>
+<section id="history" class="tab hidden">
+  <div class="panel">
+    <div class="itemtop">
+      <h2>История событий</h2>
+      <button id="demoEvent">＋ Тестовое событие</button>
+    </div>
+    <div id="historyList" class="empty">История пока пустая.</div>
+  </div>
+</section>
 
-<div class="bottom"><div class="bottom-inner"><button class="btn secondary" id="bottomAdd">＋ Блогер</button><button class="btn" id="bottomTest">Тестовое событие</button></div></div>
-<div id="toast" class="toast hidden"></div>
+<section id="settings" class="tab hidden">
+  <div class="panel">
+    <h2>Уведомления</h2>
+    <div class="notice" id="notificationStatus">Проверяем поддержку уведомлений…</div>
+    <div class="stack" style="margin-top:10px">
+      <button class="primary" id="allowNotifications">Разрешить уведомления</button>
+      <button id="testNotification">Отправить тестовое уведомление</button>
+    </div>
+    <p class="muted">
+      Тест проверяет только показ уведомления на устройстве.
+      Реальный мониторинг TikTok пока не подключён.
+    </p>
+  </div>
+
+  <div class="panel">
+    <h2>Данные приложения</h2>
+    <div class="row">
+      <button id="exportData">Экспортировать данные</button>
+      <button class="danger" id="clearData">Очистить данные</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>О приложении</h2>
+    <p class="muted">TIKTOK RADAR · мобильная версия 1.1</p>
+  </div>
+</section>
+
+<footer>TIKTOK RADAR</footer>
+</main>
 
 <script>
-const TEMPLATES = [
-  "Мне кажется я не очень(🥺..",
-  "Мне кажется я не очееень((🥺🥺",
-  "Мне кажется я не очень🥺💔.."
-];
-const KEY = "tiktok-radar-v1";
-let state = JSON.parse(localStorage.getItem(KEY) || '{"bloggers":[],"events":[]}');
-const $ = id => document.getElementById(id);
-function save(){ localStorage.setItem(KEY, JSON.stringify(state)); render(); }
-function toast(msg){ const el=$("toast"); el.textContent=msg; el.classList.remove("hidden"); setTimeout(()=>el.classList.add("hidden"),2200); }
-function username(url){ try { let u=new URL(url); let m=u.pathname.match(/@([^/]+)/); return m?("@"+m[1]):null; } catch(e){ return null; } }
-function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function goTab(tab){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));$("page-"+tab).classList.remove("hidden");}
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>goTab(b.dataset.tab)));
-function render(){
-  const n=state.bloggers.length, e=state.events.length, today=new Date().toDateString();
-  $("heroCount").textContent=n+" / 120"; $("statCreators").textContent=n; $("statVideos").textContent=e;
-  $("statToday").textContent=state.events.filter(x=>new Date(x.created).toDateString()===today).length;
-  $("bloggerCount").textContent=n; $("feedCount").textContent=e+" событий"; $("historyCount").textContent=e+" записей";
-  $("bloggerList").innerHTML=n?state.bloggers.map((b,i)=>`<div class="panel blogger"><div class="avatar">${safe(b.name.slice(1,2).toUpperCase())}</div><div class="meta"><b>${safe(b.name)}</b><small>${safe(b.url)}</small></div><button class="btn ghost small" data-remove="${i}">Удалить</button></div>`).join(""):`<div class="panel empty"><b>Пока нет блогеров</b>Добавь первый профиль по ссылке.</div>`;
-  document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{state.bloggers.splice(+b.dataset.remove,1);save();toast("Блогер удалён");});
-  const cards=state.events.slice().reverse().map(ev=>`<div class="video-card"><div class="video"><div class="avatar">${safe(ev.name.slice(1,2).toUpperCase())}</div><div class="meta"><b>${safe(ev.name)}</b><small>${new Date(ev.created).toLocaleString("ru-RU")} · ${ev.demo?"ТЕСТОВОЕ СОБЫТИЕ":"ПУБЛИКАЦИЯ"}</small></div><span class="pill">Новое</span></div><p>${safe(ev.description)}</p><div class="row"><button class="btn secondary small" data-copy="${ev.id}">Скопировать комментарий</button><button class="btn small" data-open="${ev.url}">Открыть профиль ↗</button></div></div>`).join("");
-  $("feedList").innerHTML=cards||`<div class="panel empty"><b>Новых публикаций пока нет</b>Когда появятся события, они будут отображаться здесь.</div>`;
-  $("historyList").innerHTML=cards||`<div class="panel empty"><b>История пока пустая</b>Тут будут отображаться обнаруженные публикации.</div>`;
-  document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copyTemplate(+b.dataset.copy));
-  document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>window.open(b.dataset.open,"_blank","noopener"));
-  $("templateList").innerHTML=TEMPLATES.map((t,i)=>`<div class="panel"><div class="count">ШАБЛОН ${i+1}</div><div class="template">${safe(t)}<div class="actions"><button class="btn small" data-template="${i}">Скопировать</button></div></div></div>`).join("");
-  document.querySelectorAll("[data-template]").forEach(b=>b.onclick=()=>copyTemplate(+b.dataset.template));
-}
-async function copyTemplate(i){try{await navigator.clipboard.writeText(TEMPLATES[i]);toast("Комментарий скопирован");}catch(e){toast("Не удалось скопировать — проверь разрешение браузера");}}
-$("addBlogger").onclick=()=>{
-  const url=$("profileUrl").value.trim(), name=username(url);
-  if(!name){toast("Вставь корректную ссылку профиля TikTok");return;}
-  if(state.bloggers.some(b=>b.name.toLowerCase()===name.toLowerCase())){toast("Этот блогер уже добавлен");return;}
-  if(state.bloggers.length>=120){toast("Достигнут лимит 120 блогеров");return;}
-  state.bloggers.push({name,url});$("profileUrl").value="";save();toast("Блогер добавлен в список");
+const KEY = 'tiktok-radar-v1';
+
+const defaults = {
+  bloggers: [],
+  history: [],
+  templates: [
+    'Мне кажется я не очень(🥺..',
+    'Мне кажется я не очееень((🥺🥺',
+    'Мне кажется я не очень🥺💔..'
+  ]
 };
-function addTest(){
-  const b=state.bloggers[0]||{name:"@demo_creator",url:"https://www.tiktok.com/@demo_creator"};
-  state.events.push({id:Date.now(),name:b.name,url:b.url,created:new Date().toISOString(),description:"Демонстрационная карточка новой публикации. Это не реальное видео TikTok.",demo:true});
-  save();goTab("feed");toast("Тестовое событие создано");
+
+let data;
+
+try {
+  data = JSON.parse(localStorage.getItem(KEY)) || JSON.parse(JSON.stringify(defaults));
+} catch(e) {
+  data = JSON.parse(JSON.stringify(defaults));
 }
-$("testEvent").onclick=addTest;$("bottomTest").onclick=addTest;
-$("bottomAdd").onclick=()=>goTab("bloggers");
-$("notifyBtn").onclick=()=>{
-  if(!("Notification" in window)){$("notifyState").textContent="Браузер не поддерживает Notifications API.";return;}
-  Notification.requestPermission().then(p=>$("notifyState").textContent=p==="granted"?"Разрешение получено. Для настоящих удалённых push нужен сервер.":"Разрешение не предоставлено.");
+
+function save() {
+  localStorage.setItem(KEY, JSON.stringify(data));
+  render();
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+
+function validTikTok(raw) {
+  try {
+    const u = new URL(raw.trim());
+    return /(^|\.)tiktok\.com$/i.test(u.hostname)
+      && /^\/@[^/]+\/?$/.test(u.pathname);
+  } catch(e) {
+    return false;
+  }
+}
+
+function render() {
+  document.getElementById('countBloggers').textContent = data.bloggers.length;
+  document.getElementById('countEvents').textContent = data.history.length;
+  document.getElementById('notifState').textContent =
+    ('Notification' in window && Notification.permission === 'granted') ? 'Вкл' : '—';
+
+  document.getElementById('profiles').innerHTML = data.bloggers.length
+    ? data.bloggers.map((p,i) => `
+      <div class="profile">
+        <div class="avatar">${esc((p.name || '@').slice(0,1).toUpperCase())}</div>
+        <div style="min-width:0">
+          <div class="pname">${esc(p.name)}</div>
+          <div class="url">${esc(p.url)}</div>
+        </div>
+        <button class="ghost right" data-remove="${i}">Удалить</button>
+      </div>
+    `).join('')
+    : '<div class="empty">Пока никого нет. Добавь первую ссылку выше.</div>';
+
+  document.getElementById('historyList').innerHTML = data.history.length
+    ? [...data.history].reverse().map(e => `
+      <div class="item">
+        <div class="itemtop">
+          <b>${esc(e.title)}</b>
+          <span class="muted">${esc(e.time)}</span>
+        </div>
+        <div class="muted">${esc(e.body)}</div>
+      </div>
+    `).join('')
+    : '<div class="empty">История пока пустая.</div>';
+
+  document.getElementById('recent').innerHTML = data.history.length
+    ? `<b>${esc(data.history[data.history.length-1].title)}</b>
+       <div class="muted">${esc(data.history[data.history.length-1].time)}</div>`
+    : 'Пока событий нет.';
+
+  document.getElementById('templateList').innerHTML = data.templates.map((t,i) => `
+    <div class="item">
+      <div>${esc(t)}</div>
+      <button style="margin-top:7px" data-copy="${i}">Скопировать</button>
+    </div>
+  `).join('');
+}
+
+document.querySelectorAll('nav button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('nav button').forEach(x =>
+      x.classList.toggle('primary', x === b)
+    );
+    document.querySelectorAll('.tab').forEach(x =>
+      x.classList.toggle('hidden', x.id !== b.dataset.tab)
+    );
+  });
+});
+
+document.getElementById('addProfile').onclick = () => {
+  const input = document.getElementById('profileUrl');
+  const url = input.value.trim();
+
+  if (!validTikTok(url)) {
+    alert('Вставь ссылку вида https://www.tiktok.com/@username');
+    return;
+  }
+
+  if (data.bloggers.some(x => x.url === url)) {
+    alert('Этот профиль уже добавлен.');
+    return;
+  }
+
+  const name = new URL(url).pathname.split('/')[1];
+  data.bloggers.push({url,name});
+  input.value = '';
+  save();
 };
-$("exportData").onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="tiktok-radar-data.json";a.click();URL.revokeObjectURL(a.href);};
-$("clearData").onclick=()=>{if(confirm("Точно удалить блогеров и историю с этого устройства?")){state={bloggers:[],events:[]};save();toast("Локальные данные очищены");}};
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+
+document.getElementById('profiles').onclick = e => {
+  const i = e.target.dataset.remove;
+  if (i !== undefined) {
+    data.bloggers.splice(Number(i),1);
+    save();
+  }
+};
+
+document.getElementById('templateList').onclick = async e => {
+  const i = e.target.dataset.copy;
+  if (i === undefined) return;
+
+  try {
+    await navigator.clipboard.writeText(data.templates[Number(i)]);
+    e.target.textContent = 'Скопировано ✓';
+  } catch(err) {
+    alert('Не удалось скопировать. Выдели текст вручную.');
+  }
+};
+
+document.getElementById('demoEvent').onclick = () => {
+  data.history.push({
+    title:'Тестовое событие',
+    body:'Это демонстрация записи в истории. Новое видео не обнаруживалось.',
+    time:new Date().toLocaleString('ru-RU')
+  });
+  save();
+};
+
+async function getRegistration() {
+  if (!('serviceWorker' in navigator)) return null;
+  try {
+    return await navigator.serviceWorker.register('./sw.js');
+  } catch(e) {
+    return null;
+  }
+}
+
+const regPromise = getRegistration();
+
+async function refreshNotif() {
+  const el = document.getElementById('notificationStatus');
+
+  if (!('Notification' in window)) {
+    el.textContent = 'Этот браузер не поддерживает уведомления.';
+    return;
+  }
+
+  const p = Notification.permission;
+
+  el.textContent = p === 'granted'
+    ? 'Уведомления разрешены на этом устройстве.'
+    : p === 'denied'
+    ? 'Уведомления запрещены. Проверь настройки iPhone.'
+    : 'Разрешение на уведомления ещё не запрошено.';
+}
+
+document.getElementById('allowNotifications').onclick = async () => {
+  if (!('Notification' in window)) {
+    alert('Уведомления не поддерживаются.');
+    return;
+  }
+
+  try {
+    await Notification.requestPermission();
+  } catch(e) {}
+
+  await refreshNotif();
+  render();
+};
+
+document.getElementById('testNotification').onclick = async () => {
+  if (!('Notification' in window)) {
+    alert('Уведомления не поддерживаются.');
+    return;
+  }
+
+  if (Notification.permission !== 'granted') {
+    alert('Сначала нажми «Разрешить уведомления».');
+    return;
+  }
+
+  const reg = await regPromise;
+
+  if (reg) {
+    await reg.showNotification('TikTok Radar', {
+      body:'Тестовое уведомление работает! Реальный мониторинг ещё не подключён.',
+      icon:'./icon.svg',
+      badge:'./icon.svg'
+    });
+  } else {
+    new Notification('TikTok Radar', {
+      body:'Тестовое уведомление. Реальный мониторинг ещё не подключён.'
+    });
+  }
+};
+
+document.getElementById('exportData').onclick = () => {
+  const blob = new Blob([JSON.stringify(data,null,2)], {
+    type:'application/json'
+  });
+
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'tiktok-radar-backup.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+
+document.getElementById('clearData').onclick = () => {
+  if (confirm('Удалить список блогеров и историю на этом устройстве?')) {
+    data = JSON.parse(JSON.stringify(defaults));
+    save();
+  }
+};
+
+refreshNotif();
 render();
 </script>
 </body>
