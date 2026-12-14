@@ -1,0 +1,8 @@
+name = "tiktok-radar-server"
+main = "worker.js"
+compatibility_date = "2026-12-14"
+
+[[d1_databases]]
+binding = "RADAR_DB"
+database_name = "tiktok-radar-db"
+database_id = "46857d38-568b-4b9b-b98d-9a87cd6f1d27"
