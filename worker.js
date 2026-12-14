@@ -10,7 +10,10 @@ export default {
     const json = (data, status = 200) =>
       new Response(JSON.stringify(data), {
         status,
-        headers: { ...cors, "Content-Type": "application/json" }
+        headers: {
+          ...cors,
+          "Content-Type": "application/json"
+        }
       });
 
     if (request.method === "OPTIONS") {
@@ -35,10 +38,14 @@ export default {
           CREATE TABLE IF NOT EXISTS events (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             blogger_url TEXT NOT NULL,
-            video_url TEXT,
+            video_url TEXT NOT NULL,
             description TEXT,
             created_at TEXT DEFAULT CURRENT_TIMESTAMP
           )
+        `),
+        env.RADAR_DB.prepare(`
+          CREATE UNIQUE INDEX IF NOT EXISTS idx_events_unique_video
+          ON events (blogger_url, video_url)
         `)
       ]);
 
@@ -49,7 +56,8 @@ export default {
         return json({
           status: "ok",
           service: "TIKTOK RADAR",
-          database: "connected"
+          database: "connected",
+          events: "ready"
         });
       }
 
@@ -57,50 +65,76 @@ export default {
         const result = await env.RADAR_DB
           .prepare("SELECT * FROM bloggers ORDER BY id DESC")
           .all();
+
         return json(result.results);
       }
 
       if (path === "/api/bloggers" && request.method === "POST") {
         const body = await request.json();
+
         if (!body.url || !/^https?:\/\//i.test(body.url)) {
           return json({ error: "Valid profile URL required" }, 400);
         }
 
-        await env.RADAR_DB.prepare(
-          "INSERT OR IGNORE INTO bloggers (url, username) VALUES (?, ?)"
-        ).bind(body.url, body.username || null).run();
+        await env.RADAR_DB.prepare(`
+          INSERT OR IGNORE INTO bloggers (url, username)
+          VALUES (?, ?)
+        `).bind(
+          body.url,
+          body.username || null
+        ).run();
 
         return json({ success: true });
       }
 
       if (path === "/api/events" && request.method === "GET") {
         const result = await env.RADAR_DB
-          .prepare("SELECT * FROM events ORDER BY id DESC LIMIT 100")
+          .prepare(`
+            SELECT * FROM events
+            ORDER BY id DESC
+            LIMIT 100
+          `)
           .all();
+
         return json(result.results);
       }
 
       if (path === "/api/events" && request.method === "POST") {
         const body = await request.json();
-        if (!body.blogger_url || !body.video_url) {
-          return json({ error: "blogger_url and video_url required" }, 400);
+
+        if (
+          typeof body.blogger_url !== "string" ||
+          typeof body.video_url !== "string" ||
+          !body.blogger_url.trim() ||
+          !body.video_url.trim()
+        ) {
+          return json({
+            error: "blogger_url and video_url are required"
+          }, 400);
         }
 
-        await env.RADAR_DB.prepare(
-          "INSERT INTO events (blogger_url, video_url, description) VALUES (?, ?, ?)"
-        ).bind(
-          body.blogger_url,
-          body.video_url,
+        const result = await env.RADAR_DB.prepare(`
+          INSERT OR IGNORE INTO events
+          (blogger_url, video_url, description)
+          VALUES (?, ?, ?)
+        `).bind(
+          body.blogger_url.trim(),
+          body.video_url.trim(),
           body.description || ""
         ).run();
 
-        return json({ success: true });
+        return json({
+          success: true,
+          created: result.meta.changes > 0
+        });
       }
 
       return json({ error: "Not found" }, 404);
 
     } catch (error) {
-      return json({ error: error.message }, 500);
+      return json({
+        error: error.message || "Internal server error"
+      }, 500);
     }
   }
 };
