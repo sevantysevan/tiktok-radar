@@ -7,209 +7,142 @@
 <meta name="theme-color" content="#0b1220">
 <link rel="manifest" href="./manifest.webmanifest">
 <title>TIKTOK RADAR</title>
-
 <style>
-:root {
-  color-scheme: dark;
-  --bg:#080e19;
-  --panel:#111c2d;
-  --panel2:#17243a;
-  --line:#263650;
-  --text:#eef4ff;
-  --muted:#91a2bc;
-  --blue:#4d8dff;
-  --green:#42d6a0;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  background:linear-gradient(180deg,#0b1424,#080e19 45%);
-  color:var(--text);
-  font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  min-height:100vh;
-  padding:env(safe-area-inset-top) 12px calc(18px + env(safe-area-inset-bottom));
-}
-main {max-width:760px;margin:auto}
-.top {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:13px 2px 10px;
-}
-.brand {font-weight:850;letter-spacing:1.5px;font-size:19px}
-.sub {color:var(--muted);font-size:12px;margin-top:3px}
-.live {
-  font-size:11px;color:var(--green);
-  border:1px solid #245e50;
-  border-radius:20px;padding:6px 9px;
-}
-nav {
-  display:flex;gap:7px;overflow-x:auto;
-  padding:5px 0 11px;
-}
-nav button {white-space:nowrap;flex:1}
-button {
-  border:1px solid var(--line);
-  background:#17243a;color:var(--text);
-  padding:10px 12px;border-radius:11px;
-  font-weight:650;font-size:13px;
-}
-button.primary {background:var(--blue);border-color:var(--blue);color:white}
-button.ghost {background:transparent}
-button.danger {color:#ff9aa1}
-.panel {
-  background:rgba(17,28,45,.96);
-  border:1px solid var(--line);
-  border-radius:16px;padding:14px;margin:0 0 11px;
-}
-h2 {font-size:16px;margin:0 0 10px}
-h3 {font-size:14px;margin:0 0 8px}
-.muted {color:var(--muted);font-size:12px;line-height:1.45}
-.statgrid {display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat {background:var(--panel2);border-radius:12px;padding:11px}
-.num {font-size:21px;font-weight:800}
-.stat small {color:var(--muted);font-size:11px}
-input,textarea {
-  width:100%;border:1px solid var(--line);
-  background:#0b1525;color:var(--text);
-  padding:12px;border-radius:11px;font-size:14px;
-}
-textarea {min-height:78px;resize:vertical}
-.row {display:flex;gap:8px}
-.row>* {min-width:0;flex:1}
-.stack {display:grid;gap:8px}
-.profile {
-  display:flex;align-items:center;gap:9px;
-  padding:10px 0;border-bottom:1px solid var(--line);
-}
-.profile:last-child {border:0}
-.avatar {
-  width:35px;height:35px;border-radius:50%;
-  background:#263b5b;display:grid;place-items:center;
-  font-weight:800;
-}
-.pname {font-weight:700;overflow-wrap:anywhere}
-.url {font-size:11px;color:var(--muted);overflow-wrap:anywhere}
-.right {margin-left:auto}
-.hidden {display:none!important}
-.notice {
-  padding:10px;border:1px solid #395170;
-  background:#10213a;border-radius:11px;
-  color:#b9c9e2;font-size:12px;line-height:1.45;
-}
-.item {padding:10px 0;border-bottom:1px solid var(--line)}
-.item:last-child {border:0}
-.itemtop {display:flex;justify-content:space-between;gap:8px}
-.empty {text-align:center;padding:24px 8px;color:var(--muted);font-size:13px}
-footer {text-align:center;color:#71829c;font-size:10px;padding:8px 0}
-@media(min-width:600px) {
-  body {padding-left:20px;padding-right:20px}
-  .panel {padding:17px}
-}
+:root{color-scheme:dark;--bg:#080e19;--panel:#111c2d;--panel2:#17243a;--line:#263650;--text:#eef4ff;--muted:#91a2bc;--blue:#4d8dff;--green:#42d6a0}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#0b1424,#080e19 45%);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 12px calc(18px + env(safe-area-inset-bottom))}
+main{max-width:760px;margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;padding:13px 2px 10px}
+.brand{font-weight:850;letter-spacing:1.5px;font-size:19px}
+.sub{color:var(--muted);font-size:12px;margin-top:3px}
+.live{font-size:11px;color:var(--green);border:1px solid #245e50;border-radius:20px;padding:6px 9px}
+nav{display:flex;gap:7px;overflow-x:auto;padding:5px 0 11px}
+nav button{white-space:nowrap;flex:1}
+button{border:1px solid var(--line);background:#17243a;color:var(--text);padding:10px 12px;border-radius:11px;font-weight:650;font-size:13px}
+button.primary{background:var(--blue);border-color:var(--blue);color:white}
+button.ghost{background:transparent}
+button.danger{color:#ff9aa1}
+.panel{background:rgba(17,28,45,.96);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 11px}
+h2{font-size:16px;margin:0 0 10px}
+h3{font-size:14px;margin:0 0 8px}
+.muted{color:var(--muted);font-size:12px;line-height:1.45}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--panel2);border-radius:12px;padding:11px}
+.num{font-size:21px;font-weight:800}
+.stat small{color:var(--muted);font-size:11px}
+input,textarea{width:100%;border:1px solid var(--line);background:#0b1525;color:var(--text);padding:12px;border-radius:11px;font-size:14px}
+textarea{min-height:78px;resize:vertical}
+.row{display:flex;gap:8px}
+.row>*{min-width:0;flex:1}
+.stack{display:grid;gap:8px}
+.profile{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--line)}
+.profile:last-child{border:0}
+.avatar{width:35px;height:35px;border-radius:50%;background:#263b5b;display:grid;place-items:center;font-weight:800}
+.pname{font-weight:700;overflow-wrap:anywhere}
+.url{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.right{margin-left:auto}
+.hidden{display:none!important}
+.notice{padding:10px;border:1px solid #395170;background:#10213a;border-radius:11px;color:#b9c9e2;font-size:12px;line-height:1.45}
+.item{padding:10px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.itemtop{display:flex;justify-content:space-between;gap:8px}
+.empty{text-align:center;padding:24px 8px;color:var(--muted);font-size:13px}
+footer{text-align:center;color:#71829c;font-size:10px;padding:8px 0}
+@media(min-width:600px){body{padding-left:20px;padding-right:20px}.panel{padding:17px}}
 </style>
 </head>
-
 <body>
 <main>
-
 <header class="top">
-  <div>
-    <div class="brand">◉ TIKTOK RADAR</div>
-    <div class="sub">Твои публичные профили под наблюдением</div>
-  </div>
-  <div class="live">● ЛОКАЛЬНЫЙ РЕЖИМ</div>
+<div>
+<div class="brand">◉ TIKTOK RADAR</div>
+<div class="sub">Твои публичные профили под наблюдением</div>
+</div>
+<div class="live">● ЛОКАЛЬНЫЙ РЕЖИМ</div>
 </header>
 
 <nav>
-  <button class="primary" data-tab="home">Главная</button>
-  <button data-tab="bloggers">Блогеры</button>
-  <button data-tab="templates">Шаблоны</button>
-  <button data-tab="history">История</button>
-  <button data-tab="settings">Настройки</button>
+<button class="primary" data-tab="home">Главная</button>
+<button data-tab="bloggers">Блогеры</button>
+<button data-tab="templates">Шаблоны</button>
+<button data-tab="history">История</button>
+<button data-tab="settings">Настройки</button>
 </nav>
 
 <section id="home" class="tab">
-  <div class="panel">
-    <h2>Обзор</h2>
-    <div class="statgrid">
-      <div class="stat"><div class="num" id="countBloggers">0</div><small>Блогеров</small></div>
-      <div class="stat"><div class="num" id="countEvents">0</div><small>Событий</small></div>
-      <div class="stat"><div class="num" id="notifState">—</div><small>Уведомления</small></div>
-    </div>
-  </div>
-
-  <div class="panel">
-    <h2>Последние события</h2>
-    <div id="recent" class="empty">Пока событий нет.</div>
-  </div>
-
-  <div class="notice">
-    Сейчас приложение хранит список профилей и показывает тестовые уведомления.
-    Реальное автоматическое обнаружение новых видео ещё не подключено.
-    Для него понадобится отдельный сервер и совместимый источник данных.
-  </div>
+<div class="panel">
+<h2>Обзор</h2>
+<div class="statgrid">
+<div class="stat"><div class="num" id="countBloggers">0</div><small>Блогеров</small></div>
+<div class="stat"><div class="num" id="countEvents">0</div><small>Событий</small></div>
+<div class="stat"><div class="num" id="notifState">—</div><small>Уведомления</small></div>
+</div>
+</div>
+<div class="panel">
+<h2>Последние события</h2>
+<div id="recent" class="empty">Пока событий нет.</div>
+</div>
+<div class="notice">
+Сейчас приложение хранит список профилей и показывает тестовые уведомления.
+Реальное автоматическое обнаружение новых видео ещё не подключено.
+Для него понадобится отдельный сервер и совместимый источник данных.
+</div>
 </section>
 
 <section id="bloggers" class="tab hidden">
-  <div class="panel">
-    <h2>Добавить блогера</h2>
-    <div class="stack">
-      <input id="profileUrl" placeholder="Ссылка на TikTok-профиль">
-      <button class="primary" id="addProfile">＋ Добавить профиль</button>
-    </div>
-    <p class="muted">Добавляй ссылки на публичные профили. Не вводи пароли от TikTok.</p>
-  </div>
-
-  <div class="panel">
-    <h2>Мои блогеры</h2>
-    <div id="profiles" class="empty">Пока никого нет.</div>
-  </div>
+<div class="panel">
+<h2>Добавить блогера</h2>
+<div class="stack">
+<input id="profileUrl" placeholder="Ссылка на TikTok-профиль">
+<button class="primary" id="addProfile">＋ Добавить профиль</button>
+</div>
+<p class="muted">Добавляй ссылки на публичные профили. Не вводи пароли от TikTok.</p>
+</div>
+<div class="panel">
+<h2>Мои блогеры</h2>
+<div id="profiles" class="empty">Пока никого нет.</div>
+</div>
 </section>
 
 <section id="templates" class="tab hidden">
-  <div class="panel">
-    <h2>Шаблоны комментариев</h2>
-    <p class="muted">Скопируй вариант и самостоятельно реши, публиковать ли его.</p>
-    <div id="templateList" class="stack"></div>
-  </div>
+<div class="panel">
+<h2>Шаблоны комментариев</h2>
+<p class="muted">Скопируй вариант и самостоятельно реши, публиковать ли его.</p>
+<div id="templateList" class="stack"></div>
+</div>
 </section>
 
 <section id="history" class="tab hidden">
-  <div class="panel">
-    <div class="itemtop">
-      <h2>История событий</h2>
-      <button id="demoEvent">＋ Тестовое событие</button>
-    </div>
-    <div id="historyList" class="empty">История пока пустая.</div>
-  </div>
+<div class="panel">
+<div class="itemtop">
+<h2>История событий</h2>
+<button id="demoEvent">＋ Тестовое событие</button>
+</div>
+<div id="historyList" class="empty">История пока пустая.</div>
+</div>
 </section>
 
 <section id="settings" class="tab hidden">
-  <div class="panel">
-    <h2>Уведомления</h2>
-    <div class="notice" id="notificationStatus">Проверяем поддержку уведомлений…</div>
-    <div class="stack" style="margin-top:10px">
-      <button class="primary" id="allowNotifications">Разрешить уведомления</button>
-      <button id="testNotification">Отправить тестовое уведомление</button>
-    </div>
-    <p class="muted">
-      Тест проверяет только показ уведомления на устройстве.
-      Реальный мониторинг TikTok пока не подключён.
-    </p>
-  </div>
-
-  <div class="panel">
-    <h2>Данные приложения</h2>
-    <div class="row">
-      <button id="exportData">Экспортировать данные</button>
-      <button class="danger" id="clearData">Очистить данные</button>
-    </div>
-  </div>
-
-  <div class="panel">
-    <h2>О приложении</h2>
-    <p class="muted">TIKTOK RADAR · мобильная версия 1.1</p>
-  </div>
+<div class="panel">
+<h2>Уведомления</h2>
+<div class="notice" id="notificationStatus">Проверяем поддержку уведомлений…</div>
+<div class="stack" style="margin-top:10px">
+<button class="primary" id="allowNotifications">Разрешить уведомления</button>
+<button id="testNotification">Отправить тестовое уведомление</button>
+</div>
+<p class="muted">Тест проверяет только показ уведомления на устройстве. Реальный мониторинг TikTok пока не подключён.</p>
+</div>
+<div class="panel">
+<h2>Данные приложения</h2>
+<div class="row">
+<button id="exportData">Экспортировать данные</button>
+<button class="danger" id="clearData">Очистить данные</button>
+</div>
+</div>
+<div class="panel">
+<h2>О приложении</h2>
+<p class="muted">TIKTOK RADAR · мобильная версия 1.1</p>
+</div>
 </section>
 
 <footer>TIKTOK RADAR</footer>
@@ -217,6 +150,7 @@ footer {text-align:center;color:#71829c;font-size:10px;padding:8px 0}
 
 <script>
 const KEY = 'tiktok-radar-v1';
+const RADAR_API = 'https://tiktok-radar-server.mxanumss-0308.workers.dev';
 
 const defaults = {
   bloggers: [],
@@ -236,9 +170,50 @@ try {
   data = JSON.parse(JSON.stringify(defaults));
 }
 
+let syncTimer;
+
+async function syncRadarBloggers() {
+  try {
+    const response = await fetch(RADAR_API + '/api/bloggers');
+
+    if (!response.ok) throw new Error('Не удалось получить список с сервера');
+
+    const serverBloggers = await response.json();
+    const localBloggers = data.bloggers || [];
+
+    // Добавляем на сервер профили, которых там ещё нет.
+    for (const blogger of localBloggers) {
+      if (!blogger.url) continue;
+
+      if (!serverBloggers.some(item => item.url === blogger.url)) {
+        const result = await fetch(RADAR_API + '/api/bloggers', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({
+            url: blogger.url,
+            username: blogger.name || ''
+          })
+        });
+
+        if (!result.ok) throw new Error('Не удалось сохранить профиль');
+      }
+    }
+
+    console.log('TIKTOK RADAR: синхронизация завершена');
+  } catch(error) {
+    console.log('Ошибка синхронизации:', error);
+  }
+}
+
+function scheduleRadarSync() {
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(syncRadarBloggers, 400);
+}
+
 function save() {
   localStorage.setItem(KEY, JSON.stringify(data));
   render();
+  scheduleRadarSync();
 }
 
 function esc(s) {
@@ -453,33 +428,8 @@ document.getElementById('clearData').onclick = () => {
 };
 
 refreshNotif();
-// Связь с сервером TIKTOK RADAR
-const RADAR_API = "https://tiktok-radar-server.mxanumss-0308.workers.dev";
-
-async function syncRadarBloggers() {
-  try {
-    const saved = JSON.parse(localStorage.getItem("tiktok-radar-v1") || "{}");
-    const bloggers = saved.bloggers || [];
-
-    for (const blogger of bloggers) {
-      if (!blogger.url) continue;
-
-      await fetch(RADAR_API + "/api/bloggers", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          url: blogger.url,
-          username: blogger.name || ""
-        })
-      });
-    }
-  } catch (error) {
-    console.log("Ошибка синхронизации:", error);
-  }
-}
-
-syncRadarBloggers();  
 render();
+syncRadarBloggers();
 </script>
 </body>
 </html>
