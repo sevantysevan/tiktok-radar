@@ -83,9 +83,8 @@ footer{text-align:center;color:#71829c;font-size:10px;padding:8px 0}
 <div id="recent" class="empty">Пока событий нет.</div>
 </div>
 <div class="notice">
-Сейчас приложение хранит список профилей и показывает тестовые уведомления.
-Реальное автоматическое обнаружение новых видео ещё не подключено.
-Для него понадобится отдельный сервер и совместимый источник данных.
+Сервер хранит список профилей и принимает тестовые события.
+Автоматическое обнаружение новых видео TikTok ещё не подключено.
 </div>
 </section>
 
@@ -141,7 +140,7 @@ footer{text-align:center;color:#71829c;font-size:10px;padding:8px 0}
 </div>
 <div class="panel">
 <h2>О приложении</h2>
-<p class="muted">TIKTOK RADAR · мобильная версия 1.1</p>
+<p class="muted">TIKTOK RADAR · мобильная версия 1.2</p>
 </div>
 </section>
 
@@ -175,14 +174,11 @@ let syncTimer;
 async function syncRadarBloggers() {
   try {
     const response = await fetch(RADAR_API + '/api/bloggers');
-
     if (!response.ok) throw new Error('Не удалось получить список с сервера');
 
     const serverBloggers = await response.json();
-    const localBloggers = data.bloggers || [];
 
-    // Добавляем на сервер профили, которых там ещё нет.
-    for (const blogger of localBloggers) {
+    for (const blogger of data.bloggers || []) {
       if (!blogger.url) continue;
 
       if (!serverBloggers.some(item => item.url === blogger.url)) {
@@ -331,13 +327,57 @@ document.getElementById('templateList').onclick = async e => {
   }
 };
 
-document.getElementById('demoEvent').onclick = () => {
-  data.history.push({
-    title:'Тестовое событие',
-    body:'Это демонстрация записи в истории. Новое видео не обнаруживалось.',
-    time:new Date().toLocaleString('ru-RU')
-  });
-  save();
+// Отправка тестового события в Cloudflare и сохранение в локальной истории.
+document.getElementById('demoEvent').onclick = async () => {
+  const button = document.getElementById('demoEvent');
+
+  if (!data.bloggers.length) {
+    alert('Сначала добавь хотя бы одного блогера.');
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = 'Отправляем…';
+
+  const blogger = data.bloggers[0];
+  const testVideoUrl = 'https://www.tiktok.com/@radar_test/video/1234567890123456789';
+
+  try {
+    const response = await fetch(RADAR_API + '/api/events', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        blogger_url: blogger.url,
+        video_url: testVideoUrl,
+        description: 'Тестовая запись TIKTOK RADAR'
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || 'Сервер вернул ошибку');
+    }
+
+    const message = result.created
+      ? 'Тестовое событие успешно сохранено на сервере.'
+      : 'Это тестовое событие уже есть на сервере. Дубликат не добавлен.';
+
+    data.history.push({
+      title: result.created ? 'Тест отправлен на сервер' : 'Повтор тестового события',
+      body: message,
+      time: new Date().toLocaleString('ru-RU')
+    });
+
+    save();
+    alert(message);
+
+  } catch(error) {
+    alert('Не удалось отправить событие: ' + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = '＋ Тестовое событие';
+  }
 };
 
 async function getRegistration() {
