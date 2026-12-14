@@ -453,6 +453,32 @@ document.getElementById('clearData').onclick = () => {
 };
 
 refreshNotif();
+// Связь с сервером TIKTOK RADAR
+const RADAR_API = "https://tiktok-radar-server.mxanumss-0308.workers.dev";
+
+async function syncRadarBloggers() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("tiktok-radar-v1") || "{}");
+    const bloggers = saved.bloggers || [];
+
+    for (const blogger of bloggers) {
+      if (!blogger.url) continue;
+
+      await fetch(RADAR_API + "/api/bloggers", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          url: blogger.url,
+          username: blogger.name || ""
+        })
+      });
+    }
+  } catch (error) {
+    console.log("Ошибка синхронизации:", error);
+  }
+}
+
+syncRadarBloggers();  
 render();
 </script>
 </body>
